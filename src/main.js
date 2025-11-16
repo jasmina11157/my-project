@@ -1,10 +1,10 @@
-// Список продуктов (будет заполнен при загрузке)
+
 let products = [];
 
-// ❤️ Избранное (ids)
+
 let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-// 🔹 Ma'lumotlarni JSON fayldan olish
+
 fetch('../db.json')
   .then(response => {
     if (!response.ok) throw new Error('Xatolik: db.json yuklanmadi');
@@ -17,7 +17,6 @@ fetch('../db.json')
   })
   .catch(error => console.error(error));
 
-// 🔹 Kartочкаларды ko‘rsatish funksiyasi (Uzum Market uslubida)
 function showProducts(productsList) {
   const mainContainer = document.getElementById("product-container");
   mainContainer.innerHTML = "";
@@ -27,28 +26,28 @@ function showProducts(productsList) {
     card.className =
       "bg-white rounded-2xl shadow-md hover:shadow-lg transition hover:-translate-y-1 cursor-pointer w-[210px] flex flex-col relative overflow-hidden";
 
-    // Добавляем обработчик клика на карточку для открытия страницы товара
+    
     card.onclick = (e) => {
       if (!e.target.closest('button')) {
         window.location.href = `product.html?id=${product.id}`;
       }
     };
 
-    // 🏷 Badge
+   
     const badge = document.createElement("div");
     badge.textContent = product.price < 50 ? "СУПЕРЦЕНА" : "ОРИГИНАЛ";
     badge.className =
       "absolute top-69 left-2 bg-red-500 text-white text-[10px] px-2 py-[2px] rounded-md font-semibold";
     card.appendChild(badge);
 
-    // 🖼 Rasm
+  
     const img = document.createElement('img');
     img.src = product.image;
     img.alt = product.title;
     img.className = "w-full h-[300px] object-cover rounded-xl mb-1";
     card.appendChild(img);
 
-    // 💰 Narxlar
+   
     const priceBox = document.createElement("div");
     priceBox.className = "flex flex-col px-2";
 
@@ -72,20 +71,20 @@ function showProducts(productsList) {
 
     card.appendChild(priceBox);
 
-    // 📦 Nomi
+
     const title = document.createElement("h3");
     title.className =
       "text-[12px] text-gray-900 font-medium leading-snug px-2 line-clamp-2";
     title.textContent = product.title;
     card.appendChild(title);
 
-    // ⭐️ Reyting
+  
     const star = document.createElement("p");
     star.className = "text-[11px] text-gray-500 px-2";
     star.textContent = product.star;
     card.appendChild(star);
 
-    // Кнопка "В корзину"
+
     const btn = document.createElement("button");
     btn.className = "bg-purple-600 text-white text-[12px] font-medium rounded-lg py-1.5 mx-2 hover:bg-purple-700 transition mt-auto";
     btn.textContent = "В корзину";
@@ -101,7 +100,7 @@ function showProducts(productsList) {
     });
     card.appendChild(btn);
  
-    // ❤️ Yurakcha tugmasi
+
     const favBtn = document.createElement("button");
 favBtn.innerHTML = favorites.includes(product.id) ? "♥" : "♡";
 favBtn.title = favorites.includes(product.id) ? "Убрать из избранного" : "Добавить в избранное";
@@ -112,7 +111,7 @@ if (favorites.includes(product.id)) {
   favBtn.dataset.id = product.id;
     card.appendChild(favBtn);
 
-    // Обработчик кнопки избранного
+
     favBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const id = product.id;
@@ -123,12 +122,12 @@ if (favorites.includes(product.id)) {
   });
 }
 
-// Сохранить избранное в localStorage
+
 function saveFavorites() {
   localStorage.setItem("favorites", JSON.stringify(favorites));
 }
 
-// Добавить/удалить из избранного
+
 function toggleFavorite(id) {
   const idx = favorites.indexOf(id);
   if (idx === -1) {
@@ -137,12 +136,12 @@ function toggleFavorite(id) {
     favorites.splice(idx, 1);
   }
   saveFavorites();
-  // Обновляем список и кнопки
+ 
   showProducts(products);
   renderFavorites();
 }
 
-// Рендер избранных товаров в модальном окне
+
 function renderFavorites() {
   const listEl = document.getElementById('favorites-list');
   const emptyEl = document.getElementById('favorites-empty');
@@ -159,26 +158,25 @@ function renderFavorites() {
     const product = products.find(p => p.id === id);
     if (!product) return;
 
-    // Карточка как на главной
-    const card = document.createElement('div');
-    card.className =
-      "bg-white rounded-2xl shadow-md hover:shadow-lg transition hover:-translate-y-1 cursor-pointer w-[210px] flex flex-col relative overflow-hidden";
+const card = document.createElement('div');
+card.className =
+  "bg-white rounded-2xl shadow-md hover:shadow-lg transition hover:-translate-y-1 cursor-pointer flex flex-col relative overflow-hidden w-[calc(50%-16px)] box-border";
 
-    // 🏷 Badge
+   
     const badge = document.createElement("div");
     badge.textContent = product.price < 50 ? "СУПЕРЦЕНА" : "ОРИГИНАЛ";
     badge.className =
       "absolute top-2 left-2 bg-red-500 text-white text-[10px] px-2 py-[2px] rounded-md font-semibold";
     card.appendChild(badge);
 
-    // 🖼 Rasm
+
     const img = document.createElement('img');
     img.src = product.image;
     img.alt = product.title;
     img.className = "w-full h-[300px] object-cover rounded-xl mb-1";
     card.appendChild(img);
 
-    // 💰 Narxlar
+
     const priceBox = document.createElement("div");
     priceBox.className = "flex flex-col px-2";
 
@@ -202,20 +200,20 @@ function renderFavorites() {
 
     card.appendChild(priceBox);
 
-    // 📦 Nomi
+
     const title = document.createElement("h3");
     title.className =
       "text-[12px] text-gray-900 font-medium leading-snug px-2 line-clamp-2";
     title.textContent = product.title;
     card.appendChild(title);
 
-    // ⭐️ Reyting
+  
     const star = document.createElement("p");
     star.className = "text-[11px] text-gray-500 px-2";
     star.textContent = product.star;
     card.appendChild(star);
 
-    // 🛒 Кнопка
+  
     const btn = document.createElement("button");
     btn.className =
       "bg-purple-600 text-white text-[12px] font-medium rounded-lg py-1.5 mx-2 hover:bg-purple-700 transition";
@@ -229,7 +227,7 @@ function renderFavorites() {
     };
     card.appendChild(btn);
 
-    // ❤️ Yurakcha tugmasi
+  
     const favBtn = document.createElement("button");
     favBtn.innerHTML = favorites.includes(product.id) ? "♥" : "♡";
     favBtn.title = favorites.includes(product.id) ? "Убрать из избранного" : "Добавить в избранное";
@@ -247,7 +245,7 @@ function renderFavorites() {
   });
 }
 
-// ----------------- UI: каталог, логин (сохраним вашу логику) -----------------
+
 const catalogBtn = document.querySelector("header button");
 const catalogMenu = document.getElementById("catalog-menu");
 
@@ -262,7 +260,7 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// Login modal
+
 const loginBtn = document.querySelector('a[href=\"/login\"]');
 const loginModal = document.getElementById('login-modal');
 
@@ -279,7 +277,7 @@ loginModal.addEventListener('click', (e) => {
   }
 });
 
-// ----------------- Избранное: открытие/закрытие модалки -----------------
+
 const favLink = document.querySelector('a[href=\"/favorites\"]');
 const favModal = document.getElementById('favorites-modal');
 const favClose = document.getElementById('favorites-close');
@@ -287,7 +285,7 @@ const favClose = document.getElementById('favorites-close');
 if (favLink) {
   favLink.addEventListener('click', (e) => {
     e.preventDefault();
-    // Показать модалку
+   
     favModal.classList.remove('hidden');
     favModal.classList.add('flex');
     renderFavorites();
@@ -301,7 +299,7 @@ if (favClose) {
   });
 }
 
-// Закрытие кликом за пределами карточки
+
 if (favModal) {
   favModal.addEventListener('click', (e) => {
     if (e.target === favModal) {
@@ -310,7 +308,7 @@ if (favModal) {
     }
   });
 }
-// ----------------- Корзина: счетчик и кнопки + - -----------------
+
 function loadBasket() {
   const container = document.getElementById('basket-items');
   const countEl = document.getElementById('basket-item-count');
@@ -357,7 +355,6 @@ function loadBasket() {
       countEl.textContent = itemCount;
       totalEl.textContent = total + ' сум';
 
-      // Навешиваем обработчики на кнопки +
       container.querySelectorAll('.increase-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.id;
@@ -367,7 +364,7 @@ function loadBasket() {
         });
       });
 
-      // Навешиваем обработчики на кнопки -
+
       container.querySelectorAll('.decrease-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.id;
@@ -381,7 +378,7 @@ function loadBasket() {
         });
       });
 
-      // Навешиваем обработчики на кнопки удалить
+   
       container.querySelectorAll('.remove-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.id;
@@ -394,5 +391,5 @@ function loadBasket() {
     .catch(err => console.error('Ошибка загрузки корзины:', err));
 }
 
-// Загружаем корзину при загрузке страницы
+
 document.addEventListener('DOMContentLoaded', loadBasket);
