@@ -1,19 +1,13 @@
-// main.js — единый, чистый файл для твоего проекта
-// Работает с HTML, который ты прислала:
-// input#searchInput, div#searchDrop (или #searchDropdown), div#searchCards,
-// div#recentSearches, button#clearSearches
 
-// ----------------- GLOBAL -----------------
 let products = [];
 let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
 let recentSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
 
-// ---------- UTIL ----------
 function q(id) { return document.getElementById(id); }
 function saveFavorites() { localStorage.setItem('favorites', JSON.stringify(favorites)); }
 function saveRecent() { localStorage.setItem('recentSearches', JSON.stringify(recentSearches)); }
 
-// ----------------- FETCH PRODUCTS -----------------
+
 fetch('../db.json')
   .then(res => {
     if (!res.ok) throw new Error('db.json не найден');
@@ -21,14 +15,14 @@ fetch('../db.json')
   })
   .then(data => {
     products = data.products || data;
-    // инициализация UI
+  
     showProducts(products);
     renderFavorites();
     renderRecentSearches();
   })
   .catch(err => console.error(err));
 
-// ----------------- SHOW PRODUCTS (главная сетка) -----------------
+
 function showProducts(list) {
   const container = q('product-container');
   if (!container) return;
@@ -44,7 +38,7 @@ function showProducts(list) {
         window.location.href = `product.html?id=${product.id}`;
     };
 
-    // badge
+
     const badge = document.createElement('div');
     badge.className =
       "absolute top-69 left-2 bg-red-500 text-white text-[10px] px-2 py-[2px] rounded-md font-semibold";
@@ -54,14 +48,14 @@ function showProducts(list) {
         : "ОРИГИНАЛ";
     card.appendChild(badge);
 
-    // image
+
     const img = document.createElement('img');
     img.src = product.image || '';
     img.alt = product.title || '';
     img.className = "w-full h-[300px] object-cover rounded-xl mb-1";
     card.appendChild(img);
 
-    // price block
+
     const priceBox = document.createElement("div");
     priceBox.className = "flex flex-col px-2";
 
@@ -85,20 +79,20 @@ function showProducts(list) {
 
     card.appendChild(priceBox);
 
-    // title
+
     const title = document.createElement("h3");
     title.className =
       "text-[12px] text-gray-900 font-medium leading-snug px-2 line-clamp-2";
     title.textContent = product.title || "";
     card.appendChild(title);
 
-    // star
+
     const star = document.createElement("p");
     star.className = "text-[11px] text-gray-500 px-2";
     star.textContent = product.star || "";
     card.appendChild(star);
 
-    // button
+
     const btn = document.createElement("button");
     btn.className =
       "bg-purple-600 text-white text-[12px] font-medium rounded-lg py-1.5 mx-2 hover:bg-purple-700 transition mt-auto";
@@ -118,7 +112,7 @@ function showProducts(list) {
     });
     card.appendChild(btn);
 
-    // favorite button
+
     const favBtn = document.createElement("button");
     favBtn.className =
       "absolute top-2 right-2 text-[20px] text-gray-800 hover:text-purple-600 transition bg-white rounded-full w-8 h-8 flex items-center justify-center";
@@ -144,14 +138,14 @@ function showProducts(list) {
 }
 
 
-// ----------------- FAVORITES -----------------
+
 function toggleFavorite(id) {
   const idx = favorites.indexOf(id);
   if (idx === -1) favorites.push(id);
   else favorites.splice(idx, 1);
   saveFavorites();
   renderFavorites();
-  // обновим товары на странице (иконки)
+
   showProducts(products);
 }
 
@@ -185,31 +179,31 @@ function renderFavorites() {
   });
 }
 
-// ----------------- SEARCH (dropdown + recent + cards) -----------------
-const elSearchInput = q('searchInput'); // твой input id
-const elSearchDrop = q('searchDrop') || q('searchDropdown'); // один из них
+
+const elSearchInput = q('searchInput'); 
+const elSearchDrop = q('searchDrop') || q('searchDropdown'); 
 const elSearchCards = q('searchCards');
 const elRecentBox = q('recentSearches');
 const elClearSearches = q('clearSearches');
 
-// safe attach: wait DOMContentLoaded before adding listeners if elements not present yet
+
 document.addEventListener('DOMContentLoaded', () => {
-  // defensive checks
+
   if (!elSearchInput) {
     console.warn('searchInput не найден в DOM (id="searchInput")');
     return;
   }
 
-  // focus -> show dropdown
+
   elSearchInput.addEventListener('focus', () => {
     if (elSearchDrop) elSearchDrop.classList.remove('hidden');
-    // show recent if empty
+
     if (elSearchDrop && elRecentBox) {
       if (!elSearchInput.value.trim()) renderRecentSearches();
     }
   });
 
-  // input -> filter products and render cards
+
   elSearchInput.addEventListener('input', (e) => {
     const qv = e.target.value.trim().toLowerCase();
     if (!elSearchDrop) return;
@@ -221,14 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // save query to recent (but don't spam: save when user stops typing? simple save here)
+
     saveSearchQuery(qv);
 
     const filtered = products.filter(p => (p.title||'').toLowerCase().includes(qv));
     renderSearchCards(filtered);
   });
 
-  // clear recent
   if (elClearSearches) {
     elClearSearches.addEventListener('click', () => {
       recentSearches = [];
@@ -237,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // click outside -> close dropdown
   document.addEventListener('click', (ev) => {
     if (!elSearchDrop) return;
     if (ev.target === elSearchInput) return;
@@ -246,11 +238,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // initial render of recent
+ 
   renderRecentSearches();
 });
 
-// render cards in dropdown
 function renderSearchCards(list) {
   if (!elSearchCards) return;
   elSearchCards.innerHTML = '';
@@ -277,10 +268,10 @@ function renderSearchCards(list) {
   });
 }
 
-// recent search helpers
+
 function saveSearchQuery(query) {
   if (!query) return;
-  // keep unique, newest first
+
   const idx = recentSearches.indexOf(query);
   if (idx !== -1) recentSearches.splice(idx, 1);
   recentSearches.unshift(query);
@@ -309,9 +300,8 @@ function renderRecentSearches() {
   });
 }
 
-// ----------------- CART (basic loader used on cart page) -----------------
 function loadBasket() {
-  // This function is safe to run on any page (will exit if elements missing)
+
   const container = q('basket-items');
   const countEl = q('basket-item-count');
   const totalEl = q('basket-total-price');
@@ -384,20 +374,19 @@ function loadBasket() {
     .catch(err => console.error('Ошибка загрузки корзины:', err));
 }
 
-// ----------------- MENU / MODALS (catalog, login, favorites) -----------------
 document.addEventListener('click', (e) => {
   const catalogBtn = document.querySelector('header button');
   const catalogMenu = q('catalog-menu');
   if (catalogBtn && catalogMenu) {
     if (e.target === catalogBtn || catalogBtn.contains(e.target)) {
-      // handled by specific listener below if needed
+      
     } else {
       if (!catalogMenu.contains(e.target) && !catalogBtn.contains(e.target)) catalogMenu.classList.add('hidden');
     }
   }
 });
 
-// catalog toggle
+
 const catalogBtn = document.querySelector("header button");
 const catalogMenu = q("catalog-menu");
 if (catalogBtn && catalogMenu) {
@@ -407,7 +396,6 @@ if (catalogBtn && catalogMenu) {
   });
 }
 
-// login modal (use id="loginBtn" if you prefer — current HTML uses href="/login" link)
 const loginLink = document.querySelector('a[href="/login"]');
 const loginModal = q('login-modal');
 if (loginLink && loginModal) {
@@ -423,33 +411,19 @@ if (loginLink && loginModal) {
     }
   });
 }
-// ---------- LOGIN (modal + отправка номера в db.json через json-server) ----------
+
 const API = "http://localhost:3000/users";
 
 const loginSendBtn = document.getElementById("login-send-btn");
 const loginInput = document.querySelector("#login-modal input");
 
+
 if (loginSendBtn && loginInput) {
   loginSendBtn.addEventListener("click", async () => {
     let phone = loginInput.value.trim();
 
-    if (!phone) {
-      alert("Введите номер телефона!");
-      return;
-    }
+    if (!phone) return;
 
-    // Проверяем, существует ли уже такой пользователь
-    let exists = await fetch(`${API}?phone=${encodeURIComponent(phone)}`);
-    let data = await exists.json();
-
-    if (data.length > 0) {
-      alert("Этот номер уже зарегистрирован!");
-      loginModal.classList.add("hidden");
-      loginModal.classList.remove("flex");
-      return;
-    }
-
-    // Добавляем нового пользователя
     let response = await fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -457,17 +431,23 @@ if (loginSendBtn && loginInput) {
     });
 
     if (response.ok) {
-      alert("Код отправлен! (номер сохранён в db.json)");
-      loginModal.classList.add("hidden");
-      loginModal.classList.remove("flex");
-      loginInput.value = "";
-    } else {
-      alert("Ошибка отправки");
+      loginSendBtn.textContent = "Код отправлен ";
+      loginSendBtn.classList.add("bg-green-600");
+      loginSendBtn.classList.remove("bg-purple-600");
+
+      setTimeout(() => {
+        loginModal.classList.add("hidden");
+        loginModal.classList.remove("flex");
+        loginInput.value = "";
+        loginSendBtn.textContent = "Получить код";
+        loginSendBtn.classList.remove("bg-green-600");
+        loginSendBtn.classList.add("bg-purple-600");
+      }, 1200);
     }
   });
 }
 
-// ensure basket loads when DOM ready (if relevant)
+
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof loadBasket === 'function') loadBasket();
 });

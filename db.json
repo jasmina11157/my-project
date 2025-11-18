@@ -1,7 +1,7 @@
 {
   "products": [
     {
-      "id": 1,
+      "id": "1",
       "price": 1.207,
       "old_price": 45,
       "title": "Швейная машина Chayka GA-142R",
@@ -9,7 +9,7 @@
       "image": "./img/машина.jpg"
     },
     {
-      "id": 2,
+      "id": "2",
       "price": 1499,
       "old_price": 45,
       "title": "Электрический водонагреватель Energy WH-80 V567",
@@ -17,7 +17,7 @@
       "image": "./img/аристон.jpg"
     },
     {
-      "id": 3,
+      "id": "3",
       "price": 1899,
       "old_price": 45,
       "title": "Блендер ручной Bosch Серый MMBM7G3M",
@@ -25,7 +25,7 @@
       "image": "./img/блендер.jpg"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Массажер для тела Xiaomi Mijia Electric Massager",
       "price": 2499,
       "old_price": 45,
@@ -33,7 +33,7 @@
       "image": "./img/массажер.jpg"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Бумага для принтера A4 SvetoCopy 500 листов",
       "price": 899,
       "old_price": 45,
@@ -41,7 +41,7 @@
       "image": "./img/бумага.jpg"
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "Aura-Shadow- Стилние мужские часы RT-456",
       "price": 599,
       "old_price": 45,
@@ -49,7 +49,7 @@
       "image": "./img/часы.jpg"
     },
     {
-      "id": 7,
+      "id": "7",
       "title": "Head & Shoulders шампуни 2в1 для волос и кожи головы",
       "price": 1599,
       "old_price": 45,
@@ -57,7 +57,7 @@
       "image": "./img/шампуни.jpg"
     },
     {
-      "id": 8,
+      "id": "8",
       "title": "Стиральная машина Samsung WW70J4263MW",
       "price": 1099,
       "old_price": 45,
@@ -65,7 +65,7 @@
       "image": "./img/стиральная мощина.jpg"
     },
     {
-      "id": 9,
+      "id": "9",
       "title": "Сковорода с антипригарным покрытием Rondell RDA-251",
       "price": 299,
       "old_price": 45,
@@ -73,7 +73,7 @@
       "image": "./img/сковорода.jpg"
     },
     {
-      "id": 10,
+      "id": "10",
       "title": "Спрей для волос L'Oreal Elnett Satin",
       "price": 549,
       "old_price": 45,
@@ -81,7 +81,7 @@
       "image": "./img/спрей.jpg"
     },
     {
-      "id": 11,
+      "id": "11",
       "title": "Люстра потолочная Crystal Lux CLT 222P",
       "price": 179,
       "old_price": 45,
@@ -89,7 +89,7 @@
       "image": "./img/люстра.jpg"
     },
     {
-      "id": 12,
+      "id": "12",
       "title": "Crossy Fitnes Tracker",
       "price": 129,
       "old_price": 45,
@@ -97,7 +97,7 @@
       "image": "./img/кросси.jpg"
     },
     {
-      "id": 13,
+      "id": "13",
       "title": " Nestle-Каша Гречневая с молоком",
       "price": 99,
       "old_price": 45,
@@ -105,7 +105,7 @@
       "image": "./img/каша.jpg"
     },
     {
-      "id": 14,
+      "id": "14",
       "title": "Protein Oatmeal-Жиснь в движении",
       "price": 149,
       "old_price": 45,
@@ -113,7 +113,7 @@
       "image": "./img/протоин.jpg"
     },
     {
-      "id": 15,
+      "id": "15",
       "title": "Liquid Soap-Жидкое мыло",
       "price": 1799,
       "old_price": 45,
@@ -121,7 +121,7 @@
       "image": "./img/жидкое мило.jpg"
     },
     {
-      "id": 16,
+      "id": "16",
       "title": "Coffee Machine- Кофемашина De'Longhi Magnifica S EC 221",
       "price": 4999,
       "old_price": 45,
@@ -129,7 +129,7 @@
       "image": "./img/кофе мащина.jpg"
     },
     {
-      "id": 17,
+      "id": "17",
       "title": "Aloe Vera Gel-Гель с алоэ вера",
       "price": 49,
       "old_price": 45,
@@ -137,7 +137,7 @@
       "image": "./img/гель.jpg"
     },
     {
-      "id": 18,
+      "id": "18",
       "title": "National Bag- Кожаная сумка для ноутбука 15.6 дюймов ",
       "price": 59,
       "old_price": 45,
@@ -145,7 +145,7 @@
       "image": "./img/сумка.jpg"
     },
     {
-      "id": 19,
+      "id": "19",
       "title": "Redmi 14- Смартфон Xiaomi Redmi 14 4/128GB",
       "price": 59,
       "old_price": 45,
@@ -153,7 +153,7 @@
       "image": "./img/редми14.jpg"
     },
     {
-      "id": 20,
+      "id": "20",
       "title": "Domestik- Средство для чистки ванной комнаты ",
       "price": 129,
       "old_price": 45,
@@ -161,7 +161,7 @@
       "image": "./img/доместик.jpg"
     },
     {
-      "id": 21,
+      "id": "21",
       "title": "Liquid Soap-Жидкое мыло ",
       "price": 149,
       "old_price": 45,
@@ -169,7 +169,7 @@
       "image": "./img/жидкое мило.jpg"
     },
     {
-      "id": 22,
+      "id": "22",
       "title": "Powder Foundation- Пудра-для чистки лица",
       "price": 699,
       "old_price": 45,
@@ -177,7 +177,7 @@
       "image": "./img/пудра.jpg"
     },
     {
-      "id": 23,
+      "id": "23",
       "title": "Galaxy S23 Ultra - Смартфон Samsung Galaxy S23 Ultra 12/256GB",
       "price": 3999,
       "old_price": 45,
@@ -185,7 +185,7 @@
       "image": "./img/галаксй.jpg"
     },
     {
-      "id": 24,
+      "id": "24",
       "title": "Garnier- Мицеллярная вода  для снятия макияжа",
       "price": 1799,
       "old_price": 45,
@@ -193,7 +193,7 @@
       "image": "./img/мици вода.jpg"
     },
     {
-      "id": 25,
+      "id": "25",
       "title": "Ugg - Женские угги UGG Classic Short II",
       "price": 39,
       "old_price": 45,
@@ -201,7 +201,7 @@
       "image": "./img/ugg.jpeg"
     },
     {
-      "id": 26,
+      "id": "26",
       "title": "  Smart TV-Телевизор Samsung 55\" QLED 4K Smart TV",
       "price": 999,
       "old_price": 45,
@@ -209,7 +209,7 @@
       "image": "./img/tele.jpeg"
     },
     {
-      "id": 27,
+      "id": "27",
       "title": "Гладильная система Philips PerfectCare Elite",
       "price": 1099,
       "old_price": 45,
@@ -217,7 +217,7 @@
       "image": "./img/оска г.jpg"
     },
     {
-      "id": 28,
+      "id": "28",
       "title": "Краска для волос L'Oreal Paris Excellence Creme",
       "price": 899,
       "old_price": 45,
@@ -225,7 +225,7 @@
       "image": "./img/краска.jpg"
     },
     {
-      "id": 29,
+      "id": "29",
       "title": "Dog Chow- Корм для собак",
       "price": 499,
       "old_price": 45,
@@ -233,7 +233,7 @@
       "image": "./img/корм.jpg"
     },
     {
-      "id": 30,
+      "id": "30",
       "title": "Air Conditioner-Кондиционер Xiaomi Mi Smart Air Conditioner",
       "price": 329,
       "old_price": 45,
@@ -241,7 +241,7 @@
       "image": "./img/кондеционер.jpg"
     },
     {
-      "id": 31,
+      "id": "31",
       "title": "Baby Stroller- Детская коляска yoya plus",
       "price": 139,
       "old_price": 45,
@@ -249,7 +249,7 @@
       "image": "./img/коляска.jpg"
     },
     {
-      "id": 32,
+      "id": "32",
       "title": "Leather Bag- Кожаная сумка для женщин",
       "price": 149,
       "old_price": 45,
@@ -257,7 +257,7 @@
       "image": "./img/сумка 2.jpg"
     },
     {
-      "id": 33,
+      "id": "33",
       "title": "Yashin Gel-Гель для душа",
       "price": 29,
       "old_price": 45,
@@ -265,7 +265,7 @@
       "image": "./img/гел душ.jpg"
     },
     {
-      "id": 34,
+      "id": "34",
       "title": "Collagen- Коллаген для кожи и суставов",
       "price": 100,
       "old_price": 45,
@@ -273,7 +273,7 @@
       "image": "./img/коллаген.jpg"
     },
     {
-      "id": 35,
+      "id": "35",
       "title": "Двойка для женшин бордового цвета",
       "price": 69,
       "old_price": 45,
@@ -281,7 +281,7 @@
       "image": "./img/двойка.jpg"
     },
     {
-      "id": 36,
+      "id": "36",
       "title": "Nescafe- Кофе растворимый Nescafe Gold",
       "price": 99,
       "old_price": 45,
@@ -289,7 +289,7 @@
       "image": "./img/кофе.jpg"
     },
     {
-      "id": 37,
+      "id": "37",
       "title": "Строитилный набор Instapump Fury OG ",
       "price": 199,
       "old_price": 45,
@@ -297,7 +297,7 @@
       "image": "./img/набор инст.jpg"
     },
     {
-      "id": 38,
+      "id": "38",
       "title": "Lenovo- Ноутбук Lenovo IdeaPad 3 15ITL6",
       "price": 49,
       "old_price": 45,
@@ -305,7 +305,7 @@
       "image": "./img/ноутбок.jpg"
     },
     {
-      "id": 39,
+      "id": "39",
       "title": "Smart Watch- Смарт часы Xiaomi Mi Watch Lite",
       "price": 25,
       "old_price": 45,
@@ -313,7 +313,7 @@
       "image": "./img/smart watch.jpg"
     },
     {
-      "id": 40,
+      "id": "40",
       "title": "iPad Air- Планшет Apple iPad Air 10.9\" 64GB Wi-Fi",
       "price": 35,
       "old_price": 45,
@@ -329,6 +329,22 @@
     {
       "id": "b8ed",
       "phone": "234567890-0987654321234567890"
+    },
+    {
+      "id": "ec53",
+      "phone": "2345678"
+    },
+    {
+      "id": "c7a0",
+      "phone": "23456789"
+    },
+    {
+      "id": "c7ee",
+      "phone": "+998908765322"
+    },
+    {
+      "id": "a471",
+      "phone": "1234567"
     }
   ]
 }
