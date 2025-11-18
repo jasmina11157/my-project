@@ -85,6 +85,7 @@
   </head>
 
   <body class="font-sans bg-white">
+    
     <header class="border-b shadow-sm">
       <div class="max-w-7xl mx-auto flex items-center justify-between p-3 gap-4">
       
@@ -106,14 +107,36 @@
         </button>
 
      
-        <div class="flex-1 max-w-xl relative">
-          <input
-            type="text"
-            placeholder="Искать товары и категории"
-            class="w-full border rounded-lg pl-10 pr-4 py-2 focus:ring-purple-500"
-          />
-           <img class="w-4 h-4 text-gray-500 absolute right-3 top-2.5" src="./img/search.png" alt="">
+      <!-- ПОИСК -->
+<div class="flex-1 max-w-xl relative">
+
+    <!-- Поле ввода -->
+    <input
+        id="searchInput"
+        type="text"
+        placeholder="Искать товары и категории"
+        class="w-full border rounded-lg pl-10 pr-4 py-2 focus:ring-purple-500"
+    />
+
+    <!-- Иконка -->
+    <img class="w-4 h-4 text-gray-500 absolute right-3 top-2.5" src="./img/search.png" alt="">
+
+    <!-- Выпадающий поиск -->
+    <div id="searchDrop" class="hidden absolute top-full left-0 w-full bg-white shadow-lg rounded-xl p-4 z-50">
+
+        <!-- Недавние поиски -->
+        <div id="recentBlock">
+            <p class="text-gray-500 text-sm mb-2">Вы недавно искали</p>
+            <div id="recentSearches" class="space-y-1 text-gray-700"></div>
+            <button id="clearSearches" class="text-blue-600 text-sm mt-2">Очистить</button>
         </div>
+
+        <!-- Рекомендации -->
+        <div id="searchCards" class="mt-4 grid grid-cols-2 gap-3"></div>
+
+    </div>
+</div>
+
 
        
 <nav class="flex items-center gap-6 text-gray-700">
@@ -195,6 +218,9 @@
   </div>
 </div>
 
+
+  
+  
 <div id="login-modal" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/80">
 
   <div class="bg-white rounded-2xl p-6 w-[400px] max-w-[90%] h-100 shadow-2xl relative ">
@@ -204,7 +230,7 @@
     <input type="text" placeholder="+998 00 000-00-00 " class="w-full h-13 bg-gray-200 text-xl mb-6 px-3 py-2 rounded-lg ">
 
     
-    <button class="w-full h-13 bg-purple-600 text-white text-xl py-2 mb-15 rounded-lg hover:bg-purple-700 transition"> Получить код</button>
+    <button  id="login-send-btn" class="w-full h-13 bg-purple-600 text-white text-xl py-2 mb-15 rounded-lg hover:bg-purple-700 transition"> Получить код</button>
     <p class="text-xs text-gray-500 mt-3 text-center">Продолжая, я соглашаюсь c
 политикой обработки персональных данных и офертой Uzum ID</p>
     <p class="text-xs text-gray-500 mt-3 text-center">Забыли пароль? Восстановить</p>
@@ -323,18 +349,6 @@
 </div>
 
 
-<div id="favorites-modal" class="hidden fixed inset-0  items-center justify-center z-50 bg-black/40">
-  <div class="bg-white rounded-2xl p-6 w-full max-w-5xl max-h-[90vh] overflow-auto relative m-4">
-    <button id="favorites-close" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl">✕</button>
-    <h2 class="text-2xl font-bold mb-4 text-purple-700">Избранное</h2>
-
-    <div id="favorites-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-2">
-     
-    </div>
-
-    <p id="favorites-empty" class="text-gray-500 mt-4">Здесь пока нет избранных товаров.</p>
-  </div>
-</div>
 
 
   <footer class="bg-white-100 mt-12">

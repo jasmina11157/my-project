@@ -1,21 +1,20 @@
-
 {
   "products": [
     {
       "id": 1,
-      "price": 1.207000 ,
+      "price": 1.207,
       "old_price": 45,
       "title": "Швейная машина Chayka GA-142R",
       "star": "⭐ 4.9 (6289 отзывов)",
       "image": "./img/машина.jpg"
-    },            
+    },
     {
       "id": 2,
       "price": 1499,
       "old_price": 45,
       "title": "Электрический водонагреватель Energy WH-80 V567",
       "star": " ⭐4.9 (6289 отзывов)",
-      "image": "./img/аристон.jpg"           
+      "image": "./img/аристон.jpg"
     },
     {
       "id": 3,
@@ -202,7 +201,7 @@
       "image": "./img/ugg.jpeg"
     },
     {
-      "id": 26,  
+      "id": 26,
       "title": "  Smart TV-Телевизор Samsung 55\" QLED 4K Smart TV",
       "price": 999,
       "old_price": 45,
@@ -317,9 +316,19 @@
       "id": 40,
       "title": "iPad Air- Планшет Apple iPad Air 10.9\" 64GB Wi-Fi",
       "price": 35,
-      "old_price": 45,     
+      "old_price": 45,
       "star": "⭐4.9 (6289 отзывов)",
       "image": "./img/ipad air.jpg"
+    }
+  ],
+  "users": [
+    {
+      "id": "a5b4",
+      "phone": "234567890"
+    },
+    {
+      "id": "b8ed",
+      "phone": "234567890-0987654321234567890"
     }
   ]
 }
